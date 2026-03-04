@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 20% 95%;
+    --foreground: 225 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 225 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 25% 12%;
+    --primary: 225 65% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 16% 93%;
+    --secondary-foreground: 225 25% 12%;
+    --muted: 220 16% 93%;
+    --muted-foreground: 220 10% 46%;
+    --accent: 220 16% 90%;
+    --accent-foreground: 225 25% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 16% 88%;
+    --input: 220 16% 88%;
+    --ring: 225 65% 48%;
+    --radius: 0.75rem;
+    --surface-elevated: 220 20% 95%;
+    --sidebar: 225 18% 93%;
+
+    --glass-bg: rgba(241, 245, 249, 0.50);
+    --glass-border: rgba(0, 0, 0, 0.06);
+    --glass-border-highlight: rgba(0, 0, 0, 0.10);
+    --glass-shine: rgba(255, 255, 255, 0.60);
+    --glass-blur: 12px;
+    --glass-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 var(--glass-shine);
+    --glass-noise-opacity: 0.02;
+
+    --island-bg: rgba(241, 245, 249, 0.55);
+    --island-border: rgba(0, 0, 0, 0.06);
+    --island-blur: 24px;
+    --island-shadow:
+      0 25px 50px -12px rgba(0, 0, 0, 0.10),
+      inset 0 1px 0 var(--glass-shine),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+    --orb-1: rgba(59, 130, 246, 0.12);
+    --orb-2: rgba(168, 85, 247, 0.08);
+    --orb-3: rgba(20, 184, 166, 0.06);
+  }
+
+  .dark {
+    --background: 228 14% 5%;
+    --foreground: 210 20% 88%;
+    --card: 225 16% 11%;
+    --card-foreground: 210 20% 88%;
+    --popover: 225 16% 12%;
+    --popover-foreground: 210 20% 88%;
+    --primary: 225 73% 57%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 14% 14%;
+    --secondary-foreground: 210 20% 88%;
+    --muted: 225 14% 14%;
+    --muted-foreground: 215 15% 50%;
+    --accent: 225 18% 16%;
+    --accent-foreground: 210 20% 88%;
+    --destructive: 0 63% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 12% 16%;
+    --input: 225 12% 18%;
+    --ring: 225 73% 57%;
+    --surface-elevated: 225 16% 13%;
+    --sidebar: 225 14% 10%;
+
+    --glass-bg: rgba(24, 28, 45, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --glass-border-highlight: rgba(255, 255, 255, 0.12);
+    --glass-shine: rgba(255, 255, 255, 0.04);
+    --glass-blur: 12px;
+    --glass-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 var(--glass-shine);
+    --glass-noise-opacity: 0.025;
+
+    --island-bg: rgba(15, 18, 30, 0.65);
+    --island-border: rgba(255, 255, 255, 0.06);
+    --island-blur: 24px;
+    --island-shadow:
+      0 25px 50px -12px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 var(--glass-shine),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.10);
+
+    --orb-1: rgba(59, 130, 246, 0.08);
+    --orb-2: rgba(168, 85, 247, 0.06);
+    --orb-3: rgba(20, 184, 166, 0.04);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  .dark body {
+    background:
+      radial-gradient(ellipse at 10% 0%, rgba(59, 130, 246, 0.07) 0%, transparent 45%),
+      radial-gradient(ellipse at 90% 100%, rgba(168, 85, 247, 0.05) 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 50%, rgba(20, 184, 166, 0.03) 0%, transparent 50%),
+      hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+  }
+}
+
+@layer components {
+  /* Island - nivel 1 (sidebar, main area) */
+  .island {
+    background: var(--island-bg);
+    backdrop-filter: blur(var(--island-blur)) saturate(1.4);
+    -webkit-backdrop-filter: blur(var(--island-blur)) saturate(1.4);
+    border: 1px solid var(--island-border);
+    box-shadow: var(--island-shadow);
+    border-radius: 1rem;
+  }
+
+  /* Glass - nivel 2 (cards dentro de islands) */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Hover com glow e micro-elevacao */
+  .glass-hover {
+    transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-hover:hover {
+    border-color: var(--glass-border-highlight);
+    box-shadow:
+      var(--glass-shadow),
+      0 0 0 1px hsl(var(--primary) / 0.08);
+    transform: translateY(-1px);
+  }
+
+  .dark .glass-hover:hover {
+    border-color: var(--glass-border-highlight);
+    box-shadow:
+      var(--glass-shadow),
+      0 0 20px -4px hsl(var(--primary) / 0.12);
+  }
+
+  .input-field {
+    @apply bg-background/50 border border-border rounded-lg px-3 py-2 text-sm outline-none
+           focus:border-primary focus:ring-1 focus:ring-primary/30 transition-colors;
+    backdrop-filter: blur(8px);
+    color-scheme: light dark;
+  }
+
+  select.input-field option {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  /* Markdown rendering */
+  .prose-vulnshield {
+    @apply text-sm leading-relaxed text-foreground;
+  }
+  .prose-vulnshield h1,
+  .prose-vulnshield h2,
+  .prose-vulnshield h3,
+  .prose-vulnshield h4 {
+    @apply font-semibold text-foreground mt-4 mb-2;
+  }
+  .prose-vulnshield h1 { @apply text-lg; }
+  .prose-vulnshield h2 { @apply text-base; }
+  .prose-vulnshield h3 { @apply text-sm; }
+  .prose-vulnshield p {
+    @apply mb-3 last:mb-0;
+  }
+  .prose-vulnshield ul,
+  .prose-vulnshield ol {
+    @apply pl-5 mb-3 space-y-1;
+  }
+  .prose-vulnshield ul { list-style-type: disc; }
+  .prose-vulnshield ol { list-style-type: decimal; }
+  .prose-vulnshield li {
+    @apply text-sm;
+  }
+  .prose-vulnshield code {
+    @apply font-mono text-xs bg-accent/60 px-1.5 py-0.5 rounded text-primary;
+  }
+  .prose-vulnshield pre {
+    @apply bg-background border border-border rounded-lg p-4 overflow-x-auto mb-3;
+  }
+  .prose-vulnshield pre code {
+    @apply bg-transparent p-0 text-foreground;
+  }
+  .prose-vulnshield a {
+    @apply text-primary hover:text-primary/80 underline underline-offset-2 transition-colors;
+  }
+  .prose-vulnshield blockquote {
+    @apply border-l-2 border-primary/30 pl-4 italic text-muted-foreground mb-3;
+  }
+  .prose-vulnshield table {
+    @apply w-full border-collapse mb-3 text-xs;
+  }
+  .prose-vulnshield th {
+    @apply border border-border bg-secondary/50 px-3 py-1.5 text-left font-semibold;
+  }
+  .prose-vulnshield td {
+    @apply border border-border px-3 py-1.5;
+  }
+  .prose-vulnshield hr {
+    @apply border-border my-4;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.25s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.25s ease-out;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(var(--primary) / 0.15) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-orb {
+    animation: orb-drift 25s ease-in-out infinite;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scale-in {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.3); }
+    50% { box-shadow: 0 0 16px 3px rgba(245, 158, 11, 0.12); }
+  }
+
+  @keyframes orb-drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.05); }
+    66% { transform: translate(-20px, 15px) scale(0.95); }
+  }
+}

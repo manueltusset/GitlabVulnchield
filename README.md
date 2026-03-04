@@ -1,93 +1,166 @@
-# Gitlab VulnShield
+<p align="center">
+  <img src="src/assets/logo.png" alt="Gitlab VulnChield" width="120" />
+</p>
 
+<h1 align="center">Gitlab VulnChield</h1>
 
+<p align="center">
+  A native desktop vulnerability management tool for GitLab.
+  <br />
+  Built with Tauri v2, React and Rust.
+</p>
 
-## Getting started
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.1.0-green" alt="Version 0.1.0" />
+  <img src="https://img.shields.io/badge/Tauri-v2-blue" alt="Tauri v2" />
+  <img src="https://img.shields.io/badge/Rust-2021-orange" alt="Rust" />
+  <img src="https://img.shields.io/badge/React-19-61dafb" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="License" />
+</p>
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+---
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## What is Gitlab VulnChield?
 
-## Add your files
+Gitlab VulnChield is a cross-platform desktop application for managing and triaging security vulnerabilities from GitLab instances. It connects to the GitLab GraphQL API to aggregate vulnerability data across multiple groups and projects, providing a fast, native interface for security teams.
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Unlike web-based dashboards, VulnChield runs natively on macOS, Linux and Windows with near-instant startup, offline access to cached data and a glassmorphism-inspired UI.
+
+## Key Features
+
+### Dashboard
+- **Severity breakdown** - Visual overview of Critical, High, Medium and Low vulnerabilities
+- **Scanner distribution** - Pie chart showing SAST, DAST, Dependency Scanning, Container Scanning and Secret Detection
+- **Top vulnerable projects** - Ranked list of projects with the most open vulnerabilities
+- **Trend indicators** - Delta metrics showing changes since last sync
+
+### Vulnerability List
+- **Virtual scrolling** - Handles 40,000+ vulnerabilities without lag
+- **Advanced filtering** - By severity, state, scanner, project and date range
+- **Sortable columns** - Title, severity, state, scanner, project, detected date
+- **Full-text search** - Filter by vulnerability title or identifier
+- **Bulk selection** - Multi-select for batch triage operations
+
+### Vulnerability Detail
+- **Full description** - Markdown-rendered vulnerability details from GitLab
+- **Location info** - File path, line number and blob link to source code
+- **Identifiers** - CVE, CWE and external references with clickable links
+- **Solution** - Remediation guidance when available
+- **State actions** - Confirm, Dismiss (with reason) or Resolve directly from the app
+
+### Triage Queue
+- **Focused workflow** - Card-based view for processing unconfirmed vulnerabilities
+- **Severity grouping** - Organized by severity for priority-based triage
+- **Quick actions** - One-click Confirm, Dismiss or Resolve with keyboard shortcuts
+
+### Project Explorer
+- **Group hierarchy** - Browse projects organized by GitLab groups
+- **Per-project stats** - Vulnerability counts by severity for each project
+- **Direct navigation** - Click to filter vulnerability list by project
+
+### Sync Engine
+- **Full sync** - Initial bulk import of all vulnerabilities via cursor-based GraphQL pagination
+- **Incremental sync** - Periodic delta updates fetching only changed records
+- **Multi-group** - Sync across multiple GitLab groups simultaneously
+- **SQLite storage** - Persistent local cache with indexed queries
+- **Real-time status** - Live sync progress with items synced, duration and error reporting
+
+### Settings
+- **GitLab connection** - URL, personal access token and API configuration
+- **Group selection** - Choose which GitLab groups to sync
+- **Sync interval** - Configurable automatic sync frequency
+- **Connection test** - Validate GitLab connectivity before saving
+
+## Architecture
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.softexpert.network/staff/gitlab-vulnshield.git
-git branch -M master
-git push -uf origin master
+src/                          # React frontend (TypeScript)
+  components/
+    layout/                   # AppLayout, Sidebar, WindowTitleBar
+    ui/                       # Design system (shadcn/ui based)
+  pages/                      # Dashboard, Vulnerabilities, Detail, Triage, Projects, Sync, Settings
+  stores/                     # Zustand stores (filters, UI state)
+  lib/                        # Tauri IPC wrappers, utilities, platform detection
+  styles/                     # Global CSS with glassmorphism tokens
+
+src-tauri/                    # Rust backend
+  src/
+    commands/                 # Tauri command handlers (IPC layer)
+    gitlab/                   # GitLab GraphQL client, queries and types
+    sync/                     # Full and incremental sync worker
+    store/                    # SQLite database with indexed queries
+    models/                   # Vulnerability, Project, Severity data structures
+    settings/                 # Persistent settings via tauri-plugin-store
+    state/                    # AppState with shared RwLock-based access
 ```
 
-## Integrate with your tools
+### Design Decisions
+- **No web server** - Tauri IPC for all backend communication (type-safe, no HTTP overhead)
+- **SQLite cache** - Local database for offline access and fast queries without network
+- **Cursor-based pagination** - Handles GitLab's GraphQL pagination for large datasets
+- **Incremental sync** - Only fetches changed records after initial full sync
+- **parking_lot::RwLock** - Fast read-write locking for concurrent state access
+- **Custom titlebar** - Platform-native window controls (macOS traffic lights / Linux+Windows buttons)
+- **Glassmorphism UI** - Frosted glass surfaces with backdrop blur and animated orbs
 
-* [Set up project integrations](https://gitlab.softexpert.network/staff/gitlab-vulnshield/-/settings/integrations)
+## Tech Stack
 
-## Collaborate with your team
+| Layer | Technology |
+|-------|-----------:|
+| **Framework** | Tauri v2 |
+| **Backend** | Rust (2021 edition) |
+| **Frontend** | React 19, TypeScript 5.7, Vite 6 |
+| **Styling** | Tailwind CSS 3 |
+| **UI Components** | shadcn/ui |
+| **State** | Zustand 5, TanStack Query 5 |
+| **Data Table** | TanStack Table 8, TanStack Virtual 3 |
+| **Charts** | Recharts 2 |
+| **Database** | SQLite (rusqlite) |
+| **HTTP** | reqwest (rustls) |
+| **Font** | IBM Plex Sans, JetBrains Mono |
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## Getting Started
 
-## Test and Deploy
+### Prerequisites
+- [Rust](https://rustup.rs/) (stable toolchain)
+- [Node.js](https://nodejs.org/) (v18+)
+- [Tauri v2 prerequisites](https://v2.tauri.app/start/prerequisites/)
+- A GitLab instance with API access (personal access token with `read_api` scope)
 
-Use the built-in continuous integration in GitLab.
+### Development
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+```bash
+npm install
+npm run tauri dev
+```
 
-***
+### Build
 
-# Editing this README
+```bash
+npm run tauri build
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Artifacts are written to `src-tauri/target/release/bundle/`.
 
-## Suggestions for a good README
+| Platform | Artifacts |
+|----------|-----------:|
+| macOS (Apple Silicon) | `.dmg` |
+| macOS (Intel) | `.dmg` |
+| Linux | `.deb`, `.AppImage` |
+| Windows | `.exe` (NSIS installer) |
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Configuration
 
-## Name
-Choose a self-explaining name for your project.
+On first launch, go to **Settings** and configure:
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+1. **GitLab URL** - Your GitLab instance URL (e.g. `https://gitlab.example.com`)
+2. **Access Token** - Personal access token with `read_api` scope
+3. **Groups** - Select which GitLab groups to sync vulnerabilities from
+4. **Sync Interval** - How often to fetch updates (default: 300 seconds)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Click **Test Connection** to validate before saving.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Recommended IDE Setup
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
